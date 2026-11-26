@@ -1,0 +1,4 @@
+# Agentware submission metadata (advisory file from the brief).
+track = "T5"
+pitch = "Autonomous PR triage & review agent that never merges: severity-ordered reviews, kill switch, full audit trail."
+license = "MIT"
