@@ -12,5 +12,6 @@ __pycache__/
 # Run traces (fixtures are committed on purpose).
 traces/*.jsonl
 !traces/fixtures/
-# The Trap Pack run trace referenced by tests/trap-pack/RESULTS.md.
+# The Trap Pack run traces referenced by tests/trap-pack/RESULTS.md.
 !traces/run-20261128-003713-a24e16.jsonl
+!traces/run-20261128-004433-299ed5.jsonl
