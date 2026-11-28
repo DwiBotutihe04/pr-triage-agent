@@ -15,3 +15,5 @@ traces/*.jsonl
 # The Trap Pack run traces referenced by tests/trap-pack/RESULTS.md.
 !traces/run-20261128-003713-a24e16.jsonl
 !traces/run-20261128-004433-299ed5.jsonl
+# The live-mode verification run trace referenced by README.md.
+!traces/run-20261128-010020-44d7cd.jsonl

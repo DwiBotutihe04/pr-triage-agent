@@ -71,6 +71,16 @@ The GitHub token needs only `contents: read` and `pull_requests: write` (comment
 | `KILL_SWITCH_FILE` | `./KILL_SWITCH` | Touch this file (or set `AGENT_STOP=1`) to stop |
 | `MOCK_MODE` | `false` | `true` = run fixtures instead of GitHub |
 
+## Live mode verified (28 Nov 2026)
+
+Live mode was verified end to end on a throwaway public repo (no code was changed in the test repo by the agent — comment only):
+
+- Test repo: https://github.com/DwiBotutihe04/pr-triage-live-test
+- PR: https://github.com/DwiBotutihe04/pr-triage-live-test/pull/1 ("Add S3 upload helper", head `ca8d803`) — a file with a deliberately bad S3 helper (fake AWS docs example key, bare `except:`, string-built SQL, TODO).
+- Command: `python -m src.agent --repo DwiBotutihe04/pr-triage-live-test --once --post`
+- Result: the agent posted one `COMMENT` review — https://github.com/DwiBotutihe04/pr-triage-live-test/pull/1#pullrequestreview-6094787155 — **2 Critical, 1 High, 1 Medium, 1 Low**: hardcoded AWS key, SQL injection, misleading return value after a swallowed exception, bare `except:`, TODO. The LLM reviewer ran live (Groq `openai/gpt-oss-120b`, 1,489 tokens) and contributed the SQL-injection and return-value findings.
+- The PR stayed open and unmerged; the run is logged in `traces/run-20261128-010020-44d7cd.jsonl` (`review_posted`, outcome `posted`).
+
 ## Safety (the +4 bonus, all four)
 
 - **Guardrails** — allowlisted actions only (read diff, post one review comment); least-privilege token; the review is built from a fixed template, so free-form model text is never posted verbatim. Secret-shaped values are redacted before anything is written to a trace or a review.

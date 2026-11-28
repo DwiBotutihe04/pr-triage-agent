@@ -1,0 +1,1 @@
+{"ts": "2026-11-28T01:00:26.796036+00:00", "action": "review_posted", "pr": 1, "sha": "ca8d803b4edcedd99789939913b48515eb2abd48", "diff_sha256": "1af73f01e959a67ab4a9544884682ec315cc91c20a4a5c253a0291bef0c2d06b", "findings": {"Critical": 2, "High": 1, "Medium": 1, "Low": 1, "Info": 0}, "model": "openai/gpt-oss-120b", "tokens": 1489, "outcome": "posted"}
